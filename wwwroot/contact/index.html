@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us | Red Rock Milling</title>
+    <meta name="description" content="Contact Red Rock Milling for customer accounts, custom cabinet door orders, profile questions, wood species, and order support.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Red Rock Milling home">
+            <img src="/assets/RedRockMillingLogo-3-2022.png" alt="Red Rock Milling">
+        </a>
+        <div class="header-info">St. George, Utah | Office Hours Monday - Thursday 9-3 MST</div>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Red Rock Milling</a>
+            <a href="/about/">About</a>
+            <a href="/profiles/">Profiles</a>
+            <a class="active" href="/contact/">Contact Us</a>
+        </nav>
+        <a class="header-login" href="https://redrockmilling.allmoxy.com/public/login/" target="_blank" rel="noopener">Customer Login</a>
+    </header>
+
+    <main>
+        <section class="form-page">
+            <div>
+                <p class="section-kicker">Get In Touch</p>
+                <h1>Talk with Red Rock Milling</h1>
+                <p>Have a question about an order, door profile, wood species, or new customer setup? Reach out during office hours and our team will help you get the details sorted.</p>
+            </div>
+
+            <form class="account-form" action="/contact" method="post">
+                <div class="form-row">
+                    <label>
+                        <span>First *</span>
+                        <input name="firstName" type="text" autocomplete="given-name" required>
+                    </label>
+                    <label>
+                        <span>Last *</span>
+                        <input name="lastName" type="text" autocomplete="family-name" required>
+                    </label>
+                </div>
+
+                <label>
+                    <span>Email *</span>
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+
+                <label>
+                    <span>Message</span>
+                    <textarea name="message" rows="6"></textarea>
+                </label>
+
+                <label class="form-website">
+                    <span>Website</span>
+                    <input name="website" type="text" tabindex="-1" autocomplete="off">
+                </label>
+
+                <button class="primary-button" type="submit">Submit</button>
+            </form>
+        </section>
+
+        <section class="contact-details">
+            <article>
+                <h2>Call us</h2>
+                <a href="tel:14353199400">435-319-9400</a>
+                <p>Monday - Thursday, 9-3 MST</p>
+            </article>
+            <article>
+                <h2>Office</h2>
+                <p>4492 Progressive Drive<br>St. George, Utah</p>
+            </article>
+            <article>
+                <h2>Customer Login</h2>
+                <a href="https://redrockmilling.allmoxy.com/public/login/" target="_blank" rel="noopener">Open Allmoxy</a>
+                <p>Existing customers can sign in for pricing, ordering, billing, completion dates, and status updates.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Red Rock Milling</strong>
+            <span>Listen better. Plan better. Build better.</span>
+        </div>
+        <a href="tel:14353199400">435-319-9400</a>
+    </footer>
+</body>
+</html>

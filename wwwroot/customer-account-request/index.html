@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Account Request | Red Rock Milling</title>
+    <meta name="description" content="Request a Red Rock Milling customer account for custom cabinet door ordering and Allmoxy access.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Red Rock Milling home">
+            <img src="/assets/RedRockMillingLogo-3-2022.png" alt="Red Rock Milling">
+        </a>
+        <div class="header-info">St. George, Utah | Office Hours Monday - Thursday 9-3 MST</div>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Red Rock Milling</a>
+            <a href="/about/">About</a>
+            <a href="/profiles/">Profiles</a>
+            <a href="/contact/">Contact Us</a>
+        </nav>
+        <a class="header-login" href="https://redrockmilling.allmoxy.com/public/login/" target="_blank" rel="noopener">Customer Login</a>
+    </header>
+
+    <main>
+        <section class="form-page">
+            <div>
+                <p class="section-kicker">Customer Account Request</p>
+                <h1>Request a Red Rock Milling customer account</h1>
+                <p>Tell us who you are and a little about your cabinet business. Your request will be emailed to Red Rock Milling so the team can follow up and help you get set up for online ordering.</p>
+            </div>
+
+            <form class="account-form" action="/customer-account-request" method="post">
+                <div class="form-row">
+                    <label>
+                        <span>First Name *</span>
+                        <input name="firstName" type="text" autocomplete="given-name" required>
+                    </label>
+                    <label>
+                        <span>Last Name *</span>
+                        <input name="lastName" type="text" autocomplete="family-name" required>
+                    </label>
+                </div>
+
+                <label>
+                    <span>Business Name *</span>
+                    <input name="businessName" type="text" autocomplete="organization" required>
+                </label>
+
+                <div class="form-row">
+                    <label>
+                        <span>Phone *</span>
+                        <input name="phone" type="tel" autocomplete="tel" required>
+                    </label>
+                    <label>
+                        <span>Email *</span>
+                        <input name="email" type="email" autocomplete="email" required>
+                    </label>
+                </div>
+
+                <label>
+                    <span>Tell us a little about your business</span>
+                    <textarea name="businessDetails" rows="6"></textarea>
+                </label>
+
+                <label class="form-website">
+                    <span>Website</span>
+                    <input name="website" type="text" tabindex="-1" autocomplete="off">
+                </label>
+
+                <button class="primary-button" type="submit">Submit</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Red Rock Milling</strong>
+            <span>Listen better. Plan better. Build better.</span>
+        </div>
+        <a href="tel:14353199400">435-319-9400</a>
+    </footer>
+</body>
+</html>
