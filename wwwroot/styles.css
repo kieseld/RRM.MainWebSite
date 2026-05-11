@@ -219,26 +219,6 @@ img {
     background: var(--surface);
 }
 
-.feature-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--brand);
-    color: white;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    margin-bottom: 1rem;
-}
-
-.feature-band article:nth-child(2) .feature-icon {
-    background: var(--wood);
-}
-
-.feature-band article:nth-child(3) .feature-icon {
-    background: var(--brand-dark);
-}
-
 .style-preview {
     padding: 3rem 1rem 5rem;
     text-align: center;
