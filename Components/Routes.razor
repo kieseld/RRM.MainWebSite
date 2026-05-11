@@ -1,0 +1,18 @@
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Page Not Found | Red Rock Milling</PageTitle>
+        <LayoutView Layout="typeof(MainLayout)">
+            <section class="contact-page">
+                <div>
+                    <p class="section-kicker">404</p>
+                    <h1>Page not found</h1>
+                    <p>The page may have moved. The main Red Rock Milling pages are linked above.</p>
+                </div>
+            </section>
+        </LayoutView>
+    </NotFound>
+</Router>

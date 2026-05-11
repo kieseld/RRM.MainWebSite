@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+
+<header class="site-header">
+    <a class="brand" href="/" aria-label="Red Rock Milling home">
+        <img src="/assets/RedRockMillingLogo-3-2022.png" alt="Red Rock Milling">
+    </a>
+    <div class="header-info">St. George, Utah | Office Hours Monday - Thursday 9-3 MST</div>
+    <nav class="site-nav" aria-label="Main navigation">
+        <NavLink href="/" Match="NavLinkMatch.All">Red Rock Milling</NavLink>
+        <NavLink href="/about">About</NavLink>
+        <NavLink href="/profiles">Profiles</NavLink>
+        <NavLink href="/contact">Contact Us</NavLink>
+    </nav>
+    <a class="header-login" href="https://redrockmilling.allmoxy.com/public/login/" target="_blank" rel="noopener">Customer Login</a>
+</header>
+
+<main>
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div>
+        <strong>Red Rock Milling</strong>
+        <span>Listen better. Plan better. Build better.</span>
+    </div>
+    <a href="tel:14353199400">435-319-9400</a>
+</footer>

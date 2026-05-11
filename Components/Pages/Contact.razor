@@ -1,0 +1,126 @@
+@page "/contact"
+@inject FormEmailService EmailService
+
+<PageTitle>Contact Us | Red Rock Milling</PageTitle>
+<HeadContent>
+    <meta name="description" content="Contact Red Rock Milling for customer accounts, custom cabinet door orders, profile questions, wood species, and order support.">
+</HeadContent>
+
+<section class="form-page">
+    <div>
+        <p class="section-kicker">Get In Touch</p>
+        <h1>Talk with Red Rock Milling</h1>
+        <p>Have a question about an order, door profile, wood species, or new customer setup? Reach out during office hours and our team will help you get the details sorted.</p>
+    </div>
+
+    <EditForm Model="model" OnValidSubmit="SubmitAsync" FormName="contact" class="account-form">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        @if (messages.Count > 0)
+        {
+            <div class="@statusClass" role="status">
+                <h2>@statusTitle</h2>
+                @foreach (var message in messages)
+                {
+                    <p>@message</p>
+                }
+            </div>
+        }
+
+        <div class="form-row">
+            <label>
+                <span>First *</span>
+                <InputText @bind-Value="model.FirstName" autocomplete="given-name" />
+                <ValidationMessage For="() => model.FirstName" />
+            </label>
+            <label>
+                <span>Last *</span>
+                <InputText @bind-Value="model.LastName" autocomplete="family-name" />
+                <ValidationMessage For="() => model.LastName" />
+            </label>
+        </div>
+
+        <label>
+            <span>Email *</span>
+            <InputText @bind-Value="model.Email" type="email" autocomplete="email" />
+            <ValidationMessage For="() => model.Email" />
+        </label>
+
+        <label>
+            <span>Message</span>
+            <InputTextArea @bind-Value="model.Message" rows="6" />
+        </label>
+
+        <label class="form-website">
+            <span>Website</span>
+            <InputText @bind-Value="model.Website" tabindex="-1" autocomplete="off" />
+        </label>
+
+        <button class="primary-button" type="submit" disabled="@isSubmitting">@(isSubmitting ? "Sending..." : "Submit")</button>
+    </EditForm>
+</section>
+
+<section class="contact-details">
+    <article>
+        <h2>Call us</h2>
+        <a href="tel:14353199400">435-319-9400</a>
+        <p>Monday - Thursday, 9-3 MST</p>
+    </article>
+    <article>
+        <h2>Office</h2>
+        <p>4492 Progressive Drive<br>St. George, Utah</p>
+    </article>
+    <article>
+        <h2>Customer Login</h2>
+        <a href="https://redrockmilling.allmoxy.com/public/login/" target="_blank" rel="noopener">Open Allmoxy</a>
+        <p>Existing customers can sign in for pricing, ordering, billing, completion dates, and status updates.</p>
+    </article>
+</section>
+
+@code {
+    private ContactFormModel model = new();
+    private readonly List<string> messages = [];
+    private bool isSubmitting;
+    private bool success;
+    private string statusTitle = string.Empty;
+    private string statusClass => success ? "submission-status success" : "submission-status error";
+
+    private async Task SubmitAsync()
+    {
+        messages.Clear();
+
+        if (!string.IsNullOrWhiteSpace(model.Website))
+        {
+            model = new();
+            return;
+        }
+
+        isSubmitting = true;
+
+        try
+        {
+            await EmailService.SendContactAsync(model);
+            success = true;
+            statusTitle = "Message sent";
+            messages.Add("Thank you. Your message has been sent to Red Rock Milling.");
+            model = new();
+        }
+        catch (FormEmailConfigurationException ex)
+        {
+            success = false;
+            statusTitle = "Email is not configured";
+            messages.Add(ex.Message);
+        }
+        catch (Exception)
+        {
+            success = false;
+            statusTitle = "Message could not be sent";
+            messages.Add("Something went wrong while sending the message. Please call Red Rock Milling at 435-319-9400.");
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}

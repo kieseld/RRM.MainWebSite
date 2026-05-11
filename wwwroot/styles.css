@@ -393,6 +393,55 @@ img {
     justify-self: start;
 }
 
+.account-form button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+.validation-errors {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: #9f2f25;
+    font-weight: 700;
+}
+
+.validation-message {
+    color: #9f2f25;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.submission-status {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1rem;
+    background: var(--brand-soft);
+}
+
+.submission-status h2 {
+    margin-bottom: 0.5rem;
+    color: var(--brand-dark);
+    font-size: 1.2rem;
+}
+
+.submission-status p:last-child {
+    margin-bottom: 0;
+}
+
+.submission-status.error {
+    border-color: #dfb5ad;
+    background: #fff1ee;
+}
+
+.submission-status.error h2 {
+    color: #8c281f;
+}
+
+.submission-status.success {
+    border-color: #c8d7be;
+    background: #f0f7eb;
+}
+
 .form-website {
     position: absolute;
     left: -10000px;
